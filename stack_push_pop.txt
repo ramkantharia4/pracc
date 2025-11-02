@@ -1,0 +1,35 @@
+#include <stdio.h>
+#define SIZE 5
+
+int stack[SIZE], top = -1;
+
+void push(int val) {
+    if (top == SIZE - 1) printf("Overflow\n");
+    else stack[++top] = val, printf("Pushed: %d\n", val);
+}
+
+void pop() {
+    if (top == -1) printf("Underflow\n");
+    else printf("Popped: %d\n", stack[top--]);
+}
+
+void display() {
+    if (top == -1) printf("Stack Empty\n");
+    else {
+        printf("Stack: ");
+        for (int i = top; i >= 0; i--) printf("%d ", stack[i]);
+        printf("\n");
+    }
+}
+
+void main() {
+    int choice, val;
+    for (choice = 1; choice <= 4; choice++) {
+        switch (choice) {
+            case 1: push(10); break;
+            case 2: push(20); break;
+            case 3: display(); break;
+            case 4: pop(); display(); break;
+        }
+    }
+}
